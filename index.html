@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黃金藏寶圖：小五英文探險大挑戰（何嘉仁 Super Fun 5）</title>
+  <!-- Google Fonts: Noto Sans TC + Nunito + Cinzel (for nautical map headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Nunito"', '"Noto Sans TC"', 'sans-serif'],
+            en: ['"Nunito"', 'sans-serif'],
+            map: ['"Cinzel"', '"Noto Sans TC"', 'serif'],
+          },
+          colors: {
+            sea: {
+              950: '#081926',
+              900: '#0f2c44',
+              800: '#163d5c',
+              700: '#1e527a',
+            },
+            parchment: {
+              50: '#fbf6ea',
+              100: '#f4e9d1',
+              200: '#e8d5b0',
+              300: '#d4b886',
+              400: '#b8945a',
+            },
+            ink: {
+              900: '#2b1b0e',
+              800: '#422a16',
+              700: '#5e3d22',
+            },
+            wax: {
+              600: '#b91c1c',
+              700: '#991b1b',
+              800: '#7f1d1d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Vintage Nautical Parchment Background */
+    body {
+      background-color: #f4e9d1;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 252, 240, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(184, 148, 90, 0.25) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(94, 61, 34, 0.03) 0px, rgba(94, 61, 34, 0.03) 1px, transparent 1px, transparent 36px),
+        repeating-linear-gradient(90deg, rgba(94, 61, 34, 0.03) 0px, rgba(94, 61, 34, 0.03) 1px, transparent 1px, transparent 36px);
+      color: #2b1b0e;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Map Paper Card */
+    .map-card {
+      background: linear-gradient(180deg, #fdfaf2 0%, #f5ebd4 100%);
+      border: 2px solid #c9a66b;
+      box-shadow: 0 10px 26px rgba(43, 27, 14, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Tactile Button */
+    .nautical-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .nautical-btn:active:not(:disabled) {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Red Wax Seal Stamp */
+    .wax-seal {
+      background: radial-gradient(circle at 35% 35%, #dc2626 0%, #991b1b 70%, #7f1d1d 100%);
+      box-shadow: 0 4px 10px rgba(127, 29, 29, 0.45), inset 0 2px 4px rgba(255, 200, 200, 0.35);
+      border: 2px dashed rgba(254, 202, 202, 0.65);
+    }
+
+    /* Animations */
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake { animation: shake 0.38s ease-in-out; }
+
+    @keyframes hitPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    .animate-hit { animation: hitPulse 0.3s ease-out; }
+
+    @keyframes chestWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.06); }
+      40% { transform: rotate(7deg) scale(1.08); }
+      60% { transform: rotate(-5deg) scale(1.1); }
+      80% { transform: rotate(5deg) scale(1.06); }
+    }
+    .animate-chest { animation: chestWobble 0.65s ease-in-out infinite; }
+
+    /* Reward Card Foil Styles */
+    .foil-small {
+      background: linear-gradient(135deg, #065f46 0%, #10b981 50%, #6ee7b7 100%);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.45);
+    }
+    .foil-medium {
+      background: linear-gradient(135deg, #92400e 0%, #d97706 48%, #fde68a 100%);
+      box-shadow: 0 12px 32px rgba(217, 119, 6, 0.55);
+    }
+    .foil-large {
+      background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 45%, #f59e0b 100%);
+      box-shadow: 0 14px 38px rgba(124, 58, 237, 0.6);
+    }
+
+    /* Gold Confetti */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 14px;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Compass Rose Background Watermark */
+    .compass-watermark {
+      position: fixed;
+      right: -80px;
+      bottom: -80px;
+      width: 340px;
+      height: 340px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-amber-300 selection:text-ink-900">
+
+  <!-- Decorative Compass Rose SVG Watermark -->
+  <svg class="compass-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="100" cy="100" r="92" stroke="#422a16" stroke-width="3" stroke-dasharray="6 4"/>
+    <circle cx="100" cy="100" r="76" stroke="#422a16" stroke-width="1.5"/>
+    <polygon points="100,8 114,86 192,100 114,114 100,192 86,114 8,100 86,86" fill="#422a16"/>
+    <polygon points="100,28 109,91 172,100 109,109 100,172 91,109 28,100 91,91" fill="#f4e9d1"/>
+    <circle cx="100" cy="100" r="10" fill="#422a16"/>
+  </svg>
+
+  <!-- Top Navigation Bar (Deep Sea Blue & Antique Gold) -->
+  <header class="sticky top-0 z-30 bg-sea-950/95 backdrop-blur-md border-b-2 border-parchment-400/70 shadow-lg text-parchment-50">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Return to Map -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 border border-amber-200/70 flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition">
+          🧭
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-black tracking-wide text-amber-300 leading-tight">
+            黃金藏寶圖：小五英文探險
+          </h1>
+          <p class="text-[11px] sm:text-xs text-parchment-200/80 font-medium">
+            何嘉仁 Super Fun 5（五上）尋寶複習系統
+          </p>
+        </div>
+      </button>
+
+      <!-- Right Controls -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Adventurer Profile -->
+        <button onclick="openProfileModal()"
+          class="nautical-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sea-800 hover:bg-sea-700 border border-parchment-400/40 text-xs sm:text-sm font-bold text-parchment-50">
+          <span>🪪</span>
+          <span id="profile-label" class="max-w-[110px] sm:max-w-[150px] truncate">輸入班級座號姓名</span>
+        </button>
+
+        <!-- Speech Speed -->
+        <button onclick="toggleSpeechRate()"
+          class="nautical-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sea-800 hover:bg-sea-700 border border-parchment-400/40 text-xs sm:text-sm font-bold text-amber-200"
+          title="切換英文朗讀語速">
+          <span>🐢</span>
+          <span id="rate-label">語速 1.0x</span>
+        </button>
+
+        <!-- SFX Toggle -->
+        <button onclick="toggleSfx()" id="sfx-btn"
+          class="nautical-btn px-2.5 py-1.5 rounded-xl bg-sea-800 hover:bg-sea-700 border border-parchment-400/40 text-xs sm:text-sm font-bold text-amber-200"
+          title="開關遊戲音效">
+          🔊
+        </button>
+
+        <!-- Treasure Pouch Button -->
+        <button onclick="openPouchModal()"
+          class="nautical-btn flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-sea-950 font-black text-xs sm:text-sm shadow-md">
+          <span>💰</span>
+          <span class="hidden sm:inline">藏寶袋紀錄</span>
+          <span id="pouch-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-sea-950 text-amber-300 text-xs font-black">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="app-main" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7 pb-16">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Adventurer Profile Modal -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sea-950/75 backdrop-blur-sm p-4">
+    <div class="map-card w-full max-w-md rounded-2xl p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-black text-ink-900 flex items-center gap-2">
+          <span>🪪</span> 探險家檔案
+        </h2>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-full bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-bold">✕</button>
+      </div>
+      <p class="text-sm text-ink-700 mb-4 font-medium">
+        請輸入你的班級、座號與姓名，通關結算與「藏寶袋紀錄」都會印上你的名字，方便截圖給老師兌換實體獎卡！
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-ink-800 mb-1">班級座號姓名（例如：502 12 陳小美）</label>
+          <input id="profile-input" type="text" maxlength="24" placeholder="請輸入班級、座號與姓名"
+            class="w-full px-4 py-2.5 rounded-xl border-2 border-parchment-300 bg-white text-ink-900 font-bold focus:outline-none focus:border-sea-700" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeProfileModal()" class="px-4 py-2 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-bold text-sm">取消</button>
+          <button onclick="saveProfile()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-800 hover:bg-sea-900 text-amber-300 font-bold text-sm shadow">儲存檔案</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Treasure Pouch Modal -->
+  <div id="pouch-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sea-950/75 backdrop-blur-sm p-4">
+    <div class="map-card w-full max-w-lg rounded-2xl p-5 sm:p-6 max-h-[88vh] flex flex-col animate-pop">
+      <div class="flex items-center justify-between pb-3 border-b border-parchment-300">
+        <div>
+          <h2 class="text-xl font-black text-ink-900 flex items-center gap-2">
+            <span>💰</span> 黃金藏寶袋紀錄
+          </h2>
+          <p id="pouch-student-tag" class="text-xs font-bold text-sea-800 mt-0.5"></p>
+        </div>
+        <button onclick="closePouchModal()" class="w-8 h-8 rounded-full bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-bold">✕</button>
+      </div>
+
+      <!-- 4-Stage Red Wax Seal Badges -->
+      <div class="mt-3 p-3 rounded-xl bg-parchment-100 border border-parchment-300">
+        <div class="text-xs font-black text-ink-800 mb-2">🔴 四大據點紅蠟封通關章</div>
+        <div class="grid grid-cols-4 gap-2" id="pouch-seals">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Reward Card Counters -->
+      <div class="grid grid-cols-3 gap-2.5 my-3.5">
+        <div class="rounded-xl p-2.5 text-center bg-emerald-100 border-2 border-emerald-400/70">
+          <div class="text-xl">🪙</div>
+          <div class="text-xs font-bold text-emerald-900">小獎卡</div>
+          <div id="bp-small" class="text-2xl font-black text-emerald-700">0</div>
+        </div>
+        <div class="rounded-xl p-2.5 text-center bg-amber-100 border-2 border-amber-400/80">
+          <div class="text-xl">🧭</div>
+          <div class="text-xs font-bold text-amber-900">中獎卡</div>
+          <div id="bp-medium" class="text-2xl font-black text-amber-700">0</div>
+        </div>
+        <div class="rounded-xl p-2.5 text-center bg-purple-100 border-2 border-purple-400/80">
+          <div class="text-xl">👑</div>
+          <div class="text-xs font-bold text-purple-900">大獎卡</div>
+          <div id="bp-large" class="text-2xl font-black text-purple-700">0</div>
+        </div>
+      </div>
+
+      <!-- History List -->
+      <div class="flex-1 overflow-y-auto pr-1 space-y-2 min-h-[110px]" id="pouch-history">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Footer -->
+      <div class="pt-4 mt-3 border-t border-parchment-300 flex items-center justify-between gap-2">
+        <div id="reset-confirm-area">
+          <button onclick="showResetConfirm()" class="text-xs font-bold text-rose-700 hover:text-rose-900 underline">
+            重置藏寶袋（換下一位同學）
+          </button>
+        </div>
+        <button onclick="closePouchModal()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-bold text-sm">
+          關閉藏寶袋
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. CURRICULUM DATA (何嘉仁 Super Fun 5 - 五年級上學期)
+     * 老師未來若要更換單元或調整題庫，直接修改這個區塊即可！
+     *************************************************************************/
+    const CURRICULUM_DATA = {
+      title: "何嘉仁 Super Fun 5（五上）",
+      units: [
+        { id: "ALL", label: "全冊綜合 (L1–L4)", unitsIncluded: ["L1", "L2", "L3", "L4"] },
+        { id: "MID", label: "期中範圍 (L1+L2)", unitsIncluded: ["L1", "L2"] },
+        { id: "FIN", label: "期末範圍 (L3+L4)", unitsIncluded: ["L3", "L4"] },
+        { id: "L1",  label: "L1 星期", unitsIncluded: ["L1"] },
+        { id: "L2",  label: "L2 日常作息", unitsIncluded: ["L2"] },
+        { id: "L3",  label: "L3 天氣", unitsIncluded: ["L3"] },
+        { id: "L4",  label: "L4 科目", unitsIncluded: ["L4"] },
+      ],
+      vocab: [
+        // L1 星期 (9 words)
+        { unit: "L1", en: "Monday", zh: "星期一", chunks: ["Mon", "day"] },
+        { unit: "L1", en: "Tuesday", zh: "星期二", chunks: ["Tues", "day"] },
+        { unit: "L1", en: "Wednesday", zh: "星期三", chunks: ["Wed", "nes", "day"] },
+        { unit: "L1", en: "Thursday", zh: "星期四", chunks: ["Thurs", "day"] },
+        { unit: "L1", en: "Friday", zh: "星期五", chunks: ["Fri", "day"] },
+        { unit: "L1", en: "Saturday", zh: "星期六", chunks: ["Sat", "ur", "day"] },
+        { unit: "L1", en: "Sunday", zh: "星期日", chunks: ["Sun", "day"] },
+        { unit: "L1", en: "today", zh: "今天", chunks: ["t", "o", "d", "a", "y"] },
+        { unit: "L1", en: "weekend", zh: "週末", chunks: ["week", "end"] },
+
+        // L2 日常作息 (8 phrases)
+        { unit: "L2", en: "get up", zh: "起床", chunks: ["g", "e", "t", "u", "p"] },
+        { unit: "L2", en: "go to school", zh: "去上學", chunks: ["go", "to", "school"] },
+        { unit: "L2", en: "go home", zh: "回家", chunks: ["go", "h", "o", "m", "e"] },
+        { unit: "L2", en: "do homework", zh: "寫功課", chunks: ["do", "home", "work"] },
+        { unit: "L2", en: "take a shower", zh: "淋浴／洗澡", chunks: ["take", "a", "show", "er"] },
+        { unit: "L2", en: "go to bed", zh: "上床睡覺", chunks: ["go", "to", "bed"] },
+        { unit: "L2", en: "watch TV", zh: "看電視", chunks: ["wat", "ch", "T", "V"] },
+        { unit: "L2", en: "have dinner", zh: "吃晚餐", chunks: ["have", "din", "ner"] },
+
+        // L3 天氣 (9 words)
+        { unit: "L3", en: "sunny", zh: "晴朗的", chunks: ["s", "u", "n", "n", "y"] },
+        { unit: "L3", en: "rainy", zh: "下雨的", chunks: ["r", "a", "i", "n", "y"] },
+        { unit: "L3", en: "windy", zh: "颳風的", chunks: ["w", "i", "n", "d", "y"] },
+        { unit: "L3", en: "cloudy", zh: "多雲的", chunks: ["cl", "ou", "d", "y"] },
+        { unit: "L3", en: "snowy", zh: "下雪的", chunks: ["sn", "ow", "y"] },
+        { unit: "L3", en: "hot", zh: "炎熱的", chunks: ["h", "o", "t"] },
+        { unit: "L3", en: "cold", zh: "寒冷的", chunks: ["c", "o", "l", "d"] },
+        { unit: "L3", en: "warm", zh: "溫暖的", chunks: ["w", "a", "r", "m"] },
+        { unit: "L3", en: "cool", zh: "涼爽的", chunks: ["c", "o", "o", "l"] },
+
+        // L4 科目 (8 words)
+        { unit: "L4", en: "Chinese", zh: "國語／中文", chunks: ["Chi", "nese"] },
+        { unit: "L4", en: "English", zh: "英語", chunks: ["Eng", "lish"] },
+        { unit: "L4", en: "math", zh: "數學", chunks: ["m", "a", "t", "h"] },
+        { unit: "L4", en: "art", zh: "美術", chunks: ["a", "r", "t"] },
+        { unit: "L4", en: "PE", zh: "體育", chunks: ["P", "E"] },
+        { unit: "L4", en: "music", zh: "音樂", chunks: ["m", "u", "s", "i", "c"] },
+        { unit: "L4", en: "science", zh: "自然科學", chunks: ["sci", "en", "ce"] },
+        { unit: "L4", en: "social studies", zh: "社會", chunks: ["so", "cial", "stud", "ies"] },
+      ],
+      dialogues: [
+        // L1 星期 (8 questions)
+        {
+          unit: "L1",
+          speakerText: "What day is today?",
+          speakerZh: "今天是星期幾？",
+          options: ["It's Monday.", "Yes, it is.", "It's sunny.", "It's seven o'clock."],
+          answerIndex: 0,
+          explanation: "What day is today? 是在問「星期幾」，要回答 It's + 星期幾（如 It's Monday.）喔！"
+        },
+        {
+          unit: "L1",
+          speakerText: "Is today Tuesday?",
+          speakerZh: "今天是星期二嗎？",
+          options: ["Yes, it does.", "No, it isn't. It's Thursday.", "No, I'm not.", "It's Tuesday."],
+          answerIndex: 1,
+          explanation: "問句用 Is today...? 開頭，回答要用 Yes, it is. 或 No, it isn't.，並小心分辨 Tuesday（週二）與 Thursday（週四）！"
+        },
+        {
+          unit: "L1",
+          speakerText: "Is today Sunday?",
+          speakerZh: "今天是星期日嗎？",
+          options: ["Yes, it is. Happy weekend!", "Yes, I am.", "No, it doesn't.", "I like Sunday."],
+          answerIndex: 0,
+          explanation: "Is today Sunday? 用 be 動詞 Is 提問，肯定簡答要用 Yes, it is.！"
+        },
+        {
+          unit: "L1",
+          speakerText: "What day is after Wednesday?",
+          speakerZh: "星期三的隔天是星期幾？",
+          options: ["It's Tuesday.", "It's Thursday.", "It's Monday.", "It's Friday."],
+          answerIndex: 1,
+          explanation: "星期三（Wednesday）的隔天是星期四（Thursday），不要跟星期二（Tuesday）搞混囉！"
+        },
+        {
+          unit: "L1",
+          speakerText: "Is today Friday?",
+          speakerZh: "今天是星期五嗎？",
+          options: ["No, it isn't. It's Saturday.", "No, I don't.", "Yes, they are.", "It's cool."],
+          answerIndex: 0,
+          explanation: "Is today...? 是單數 be 動詞問句，否定回答要用 No, it isn't.！"
+        },
+        {
+          unit: "L1",
+          speakerText: "What days are the weekend?",
+          speakerZh: "週末是哪兩天？",
+          options: ["Monday and Tuesday.", "Saturday and Sunday.", "Thursday and Friday.", "Wednesday and Thursday."],
+          answerIndex: 1,
+          explanation: "weekend（週末）指的是星期六（Saturday）和星期日（Sunday）喔！"
+        },
+        {
+          unit: "L1",
+          speakerText: "Is today Wednesday?",
+          speakerZh: "今天是星期三嗎？",
+          options: ["Yes, it is.", "Yes, I do.", "No, she isn't.", "It's six thirty."],
+          answerIndex: 0,
+          explanation: "問句主詞是 today（用代名詞 it 代替），所以肯定回答是 Yes, it is.！"
+        },
+        {
+          unit: "L1",
+          speakerText: "What day is before Tuesday?",
+          speakerZh: "星期二的前一天是星期幾？",
+          options: ["It's Wednesday.", "It's Sunday.", "It's Monday.", "It's Thursday."],
+          answerIndex: 2,
+          explanation: "before 是「在…之前」，星期二（Tuesday）的前一天是星期一（Monday）！"
+        },
+
+        // L2 日常作息 (8 questions)
+        {
+          unit: "L2",
+          speakerText: "What time do you get up?",
+          speakerZh: "你幾點起床？",
+          options: ["I get up at 6:30.", "Yes, I do.", "I get up on Monday.", "He gets up at 6:30."],
+          answerIndex: 0,
+          explanation: "What time 問「幾點」，時間前面要加介系詞 at，回答 I get up at 6:30.！"
+        },
+        {
+          unit: "L2",
+          speakerText: "What time does he go home?",
+          speakerZh: "他幾點回家？",
+          options: ["He go home at 4:00.", "He goes home at 4:00.", "He is go home at 4:00.", "Yes, he does."],
+          answerIndex: 1,
+          explanation: "主詞是第三人稱單數 he，肯定句動詞 go 要加上 es 變成 goes 喔！"
+        },
+        {
+          unit: "L2",
+          speakerText: "What time does she take a shower?",
+          speakerZh: "她幾點洗澡？",
+          options: ["She take a shower at 8:00.", "She takes a shower at 8:00.", "He takes a shower at 8:00.", "No, she doesn't."],
+          answerIndex: 1,
+          explanation: "主詞是第三人稱單數 she，動詞 take 要記得加 s 變成 takes！"
+        },
+        {
+          unit: "L2",
+          speakerText: "Do you watch TV after school?",
+          speakerZh: "你放學後看電視嗎？",
+          options: ["Yes, I am.", "No, I don't. I do homework.", "Yes, he does.", "At 5:00."],
+          answerIndex: 1,
+          explanation: "Do you...? 問句要用 I do / I don't 回答，不能選 Yes, I am. 喔！"
+        },
+        {
+          unit: "L2",
+          speakerText: "What time do you go to school?",
+          speakerZh: "你幾點去上學？",
+          options: ["I go to school at 7:20.", "It's Monday.", "I goes to school at 7:20.", "Yes, I go to school."],
+          answerIndex: 0,
+          explanation: "主詞是 I，動詞保持原形 go，時間前用 at：I go to school at 7:20.！"
+        },
+        {
+          unit: "L2",
+          speakerText: "Does Tom do homework at 5:00?",
+          speakerZh: "Tom 五點寫功課嗎？",
+          options: ["Yes, he is.", "Yes, he does.", "No, she doesn't.", "Yes, I do."],
+          answerIndex: 1,
+          explanation: "Does Tom...? 用助動詞 Does 提問，Tom 是男生（he），所以回答 Yes, he does.！"
+        },
+        {
+          unit: "L2",
+          speakerText: "What time do you have dinner?",
+          speakerZh: "你幾點吃晚餐？",
+          options: ["I have dinner at 6:30.", "I has dinner at 6:30.", "Yes, I have dinner.", "It's warm."],
+          answerIndex: 0,
+          explanation: "主詞是 I，動詞用原形 have（不是 has），回答 I have dinner at 6:30.！"
+        },
+        {
+          unit: "L2",
+          speakerText: "What time does Amy go to bed?",
+          speakerZh: "Amy 幾點上床睡覺？",
+          options: ["She go to bed at 9:30.", "She goes to bed at 9:30.", "He goes to bed at 9:30.", "Yes, she does."],
+          answerIndex: 1,
+          explanation: "Amy 是女生（She），第三人稱單數動詞 go 要改成 goes 喔！"
+        },
+
+        // L3 天氣 (8 questions)
+        {
+          unit: "L3",
+          speakerText: "How's the weather today?",
+          speakerZh: "今天天氣如何？",
+          options: ["It's sunny and warm.", "It's Tuesday.", "Yes, it is.", "I like sunny."],
+          answerIndex: 0,
+          explanation: "How's the weather? 問天氣，要用 It's + 天氣形容詞（如 It's sunny and warm.）回答！"
+        },
+        {
+          unit: "L3",
+          speakerText: "Is it rainy today?",
+          speakerZh: "今天有下雨嗎？",
+          options: ["Yes, it does.", "No, it isn't. It's cloudy.", "No, I'm not.", "It's hot."],
+          answerIndex: 1,
+          explanation: "Is it rainy...? 用 be 動詞 Is 提問，回答要用 Yes, it is. 或 No, it isn't.！"
+        },
+        {
+          unit: "L3",
+          speakerText: "It's cold and snowy outside.",
+          speakerZh: "外面又冷又下雪。",
+          options: ["Put on your coat!", "Let's go swimming!", "It's very hot.", "It's Monday."],
+          answerIndex: 0,
+          explanation: "天氣又冷又下雪（cold and snowy），最適合的提醒是 Put on your coat!（穿上你的外套！）"
+        },
+        {
+          unit: "L3",
+          speakerText: "Is it windy today?",
+          speakerZh: "今天風大嗎？",
+          options: ["Yes, it is. Let's fly a kite!", "Yes, I do.", "No, he isn't.", "It's math."],
+          answerIndex: 0,
+          explanation: "Is it windy? 肯定回答 Yes, it is.，颳風天很適合放風箏（fly a kite）！"
+        },
+        {
+          unit: "L3",
+          speakerText: "How's the weather in Taipei?",
+          speakerZh: "台北的天氣如何？",
+          options: ["It's rainy and cool.", "Yes, it's rainy.", "I'm from Taipei.", "It's 8:00."],
+          answerIndex: 0,
+          explanation: "How's the weather...? 不能用 Yes/No 回答，要直接用 It's + 天氣形容詞回答！"
+        },
+        {
+          unit: "L3",
+          speakerText: "It's rainy outside!",
+          speakerZh: "外面在下雨！",
+          options: ["Take an umbrella!", "Let's make a snowman!", "It's sunny.", "I like PE."],
+          answerIndex: 0,
+          explanation: "下雨天（rainy）出門要記得帶雨傘：Take an umbrella!！"
+        },
+        {
+          unit: "L3",
+          speakerText: "Is it hot today?",
+          speakerZh: "今天很熱嗎？",
+          options: ["No, it isn't. It's cool.", "No, I don't.", "Yes, I am.", "It's Friday."],
+          answerIndex: 0,
+          explanation: "Is it hot? 問的是天氣（it），回答也要用 it isn't，不能用 I don't 喔！"
+        },
+        {
+          unit: "L3",
+          speakerText: "How's the weather? Can we go to the park?",
+          speakerZh: "天氣如何？我們可以去公園嗎？",
+          options: ["It's sunny and warm. Let's go!", "It's Wednesday.", "Yes, I do.", "I go home at 4:00."],
+          answerIndex: 0,
+          explanation: "晴朗又溫暖（sunny and warm）的天氣最適合去公園玩！"
+        },
+
+        // L4 科目 (8 questions)
+        {
+          unit: "L4",
+          speakerText: "What's your favorite subject?",
+          speakerZh: "你最喜歡的科目是什麼？",
+          options: ["My favorite subject is English.", "Yes, I do.", "It's sunny.", "I get up at 7:00."],
+          answerIndex: 0,
+          explanation: "What's your favorite subject? 問最喜歡的科目，回答 My favorite subject is + 科目！"
+        },
+        {
+          unit: "L4",
+          speakerText: "Do you like math?",
+          speakerZh: "你喜歡數學嗎？",
+          options: ["Yes, I am.", "No, I don't. I like art.", "Yes, she does.", "It's math."],
+          answerIndex: 1,
+          explanation: "Do you like...? 問句要用 I do / I don't 回答，不要誤選 Yes, I am. 喔！"
+        },
+        {
+          unit: "L4",
+          speakerText: "Does she like PE?",
+          speakerZh: "她喜歡體育課嗎？",
+          options: ["Yes, she is.", "Yes, she does.", "No, he doesn't.", "Yes, I do."],
+          answerIndex: 1,
+          explanation: "問句是 Does she...?，回答要找 she 和 does / doesn't 來呼應！"
+        },
+        {
+          unit: "L4",
+          speakerText: "What subject do you like?",
+          speakerZh: "你喜歡什麼科目？",
+          options: ["I like music and science.", "Yes, I like music.", "It's Thursday.", "He likes music."],
+          answerIndex: 0,
+          explanation: "What subject do you like? 直接回答 I like + 科目名稱（不能用 Yes/No 回答）！"
+        },
+        {
+          unit: "L4",
+          speakerText: "Does he like Chinese?",
+          speakerZh: "他喜歡國語課嗎？",
+          options: ["No, he doesn't. He likes social studies.", "No, he isn't.", "Yes, she does.", "No, I don't."],
+          answerIndex: 0,
+          explanation: "問句用 Does he 開頭，否定回答是 No, he doesn't.，後面第三人稱單數動詞 likes 要加 s！"
+        },
+        {
+          unit: "L4",
+          speakerText: "Do you like science?",
+          speakerZh: "你喜歡自然課嗎？",
+          options: ["Yes, I do. It's fun!", "Yes, it is.", "No, she doesn't.", "I like Monday."],
+          answerIndex: 0,
+          explanation: "Do you like...? 肯定回答是 Yes, I do.！"
+        },
+        {
+          unit: "L4",
+          speakerText: "What subject does Amy like?",
+          speakerZh: "Amy 喜歡什麼科目？",
+          options: ["She like art.", "She likes art.", "He likes art.", "Yes, she does."],
+          answerIndex: 1,
+          explanation: "Amy 是女生（She），肯定句的第三人稱單數動詞 like 要加 s 變成 likes！"
+        },
+        {
+          unit: "L4",
+          speakerText: "What's his favorite subject?",
+          speakerZh: "他最喜歡的科目是什麼？",
+          options: ["His favorite subject is PE.", "Her favorite subject is PE.", "Yes, he does.", "It's rainy."],
+          answerIndex: 0,
+          explanation: "問句是 his（他的），回答也要用 His favorite subject is PE.！"
+        }
+      ]
+    };
+
+    /*************************************************************************
+     * 2. FOUR TREASURE ISLAND STAGES & REWARD RULES
+     *************************************************************************/
+    const STAGES = [
+      {
+        id: 1,
+        icon: "⚓",
+        name: "回音海灣",
+        subtitle: "聽力打擊正確英單",
+        desc: "聆聽海灣傳來的英文發音，迅速擊中正確的羅盤金幣！",
+        maxMistakes: 0,
+        passLabel: "須全對過關（錯 0 題）",
+        rewardLabel: "小獎卡 1～6 張",
+        rewardColor: "emerald",
+        type: "vocab"
+      },
+      {
+        id: 2,
+        icon: "🗼",
+        name: "密碼燈塔",
+        subtitle: "英文單字重組",
+        desc: "看中文聽發音，將散落的字母／音節塊排入燈塔密碼槽！",
+        maxMistakes: 0,
+        passLabel: "須全對過關（錯 0 題）",
+        rewardLabel: "小獎卡 1～10 張",
+        rewardColor: "emerald",
+        type: "vocab"
+      },
+      {
+        id: 3,
+        icon: "🧭",
+        name: "羅盤密室",
+        subtitle: "直接拼出英文單字",
+        desc: "使用防爆雷羅盤鍵盤，獨立拼出正確英文單字解開密室！",
+        maxMistakes: 3,
+        passLabel: "最多錯 3 題過關",
+        rewardLabel: "中獎卡 1～8 張",
+        rewardColor: "amber",
+        type: "vocab"
+      },
+      {
+        id: 4,
+        icon: "🏝️",
+        name: "黃金寶藏島",
+        subtitle: "對話選擇練習",
+        desc: "聽懂探險夥伴的提問，避開段考文法陷阱選出最佳回應！",
+        maxMistakes: 3,
+        passLabel: "最多錯 3 題過關",
+        rewardLabel: "中獎卡(1~8) 或 大獎卡(上限2張)",
+        rewardColor: "purple",
+        type: "dialogue"
+      }
+    ];
+
+    /*************************************************************************
+     * 3. GLOBAL STATE & LOCALSTORAGE PERSISTENCE
+     *************************************************************************/
+    const STORAGE_KEY_PROFILE = "treasure_sf5_profile";
+    const STORAGE_KEY_POUCH = "treasure_sf5_pouch";
+
+    const state = {
+      view: "home", // 'home' | 'stage' | 'result'
+      selectedUnitId: "ALL",
+      speechRate: 1.0,
+      sfxEnabled: true,
+      profileName: localStorage.getItem(STORAGE_KEY_PROFILE) || "",
+      pouch: loadPouch(),
+      run: null
+    };
+
+    function loadPouch() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_POUCH);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            small: parsed.small || 0,
+            medium: parsed.medium || 0,
+            large: parsed.large || 0,
+            clearedStages: Array.isArray(parsed.clearedStages) ? parsed.clearedStages : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {}
+      return { small: 0, medium: 0, large: 0, clearedStages: [], history: [] };
+    }
+
+    function savePouch() {
+      try {
+        localStorage.setItem(STORAGE_KEY_POUCH, JSON.stringify(state.pouch));
+      } catch (e) {}
+      updateHeaderUI();
+    }
+
+    /*************************************************************************
+     * 4. WEB AUDIO API (SFX) & WEB SPEECH API (TTS)
+     *************************************************************************/
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === "click") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.05);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } else if (type === "correct") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.08);
+        osc.frequency.setValueAtTime(783.99, now + 0.16);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.start(now);
+        osc.stop(now + 0.34);
+      } else if (type === "wrong") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } else if (type === "chest") {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        notes.forEach((freq, idx) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = "triangle";
+          o.connect(g);
+          g.connect(ctx.destination);
+          const t = now + idx * 0.09;
+          o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.14, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          o.start(t);
+          o.stop(t + 0.37);
+        });
+      }
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = state.speechRate;
+        utter.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang === "en-US" && /Google|Samantha|Microsoft/i.test(v.name))
+                     || voices.find(v => v.lang.startsWith("en-US"))
+                     || voices.find(v => v.lang.startsWith("en"));
+        if (enVoice) utter.voice = enVoice;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /*************************************************************************
+     * 5. HELPER UTILITIES
+     *************************************************************************/
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeText(str) {
+      return str.replace(/\s+/g, "").toLowerCase();
+    }
+
+    function getSelectedUnitObj() {
+      return CURRICULUM_DATA.units.find(u => u.id === state.selectedUnitId) || CURRICULUM_DATA.units[0];
+    }
+
+    function getFilteredPool(type) {
+      const allowed = getSelectedUnitObj().unitsIncluded;
+      const source = type === "dialogue" ? CURRICULUM_DATA.dialogues : CURRICULUM_DATA.vocab;
+      return source.filter(item => allowed.includes(item.unit));
+    }
+
+    function spawnGoldConfetti() {
+      const colors = ["#fbbf24", "#f59e0b", "#fef08a", "#10b981", "#b91c1c", "#7c3aed"];
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.7 + Math.random() * 1.4) + "s";
+        el.style.animationDelay = (Math.random() * 0.3) + "s";
+        el.style.borderRadius = Math.random() > 0.4 ? "9999px" : "2px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+    }
+
+    /*************************************************************************
+     * 6. HEADER & MODAL CONTROLS
+     *************************************************************************/
+    function updateHeaderUI() {
+      document.getElementById("profile-label").textContent = state.profileName || "輸入班級座號姓名";
+      document.getElementById("rate-label").textContent = state.speechRate === 1.0 ? "語速 1.0x" : "慢速 0.75x";
+      document.getElementById("sfx-btn").textContent = state.sfxEnabled ? "🔊" : "🔇";
+      const totalCards = state.pouch.small + state.pouch.medium + state.pouch.large;
+      document.getElementById("pouch-count").textContent = totalCards;
+    }
+
+    function toggleSpeechRate() {
+      playSfx("click");
+      state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+      updateHeaderUI();
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      updateHeaderUI();
+      if (state.sfxEnabled) playSfx("click");
+    }
+
+    function openProfileModal() {
+      playSfx("click");
+      const modal = document.getElementById("profile-modal");
+      const input = document.getElementById("profile-input");
+      input.value = state.profileName;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById("profile-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveProfile() {
+      playSfx("click");
+      const val = document.getElementById("profile-input").value.trim();
+      state.profileName = val;
+      try { localStorage.setItem(STORAGE_KEY_PROFILE, val); } catch (e) {}
+      updateHeaderUI();
+      closeProfileModal();
+      if (state.view === "result") renderResult();
+    }
+
+    function openPouchModal() {
+      playSfx("click");
+      document.getElementById("bp-small").textContent = state.pouch.small;
+      document.getElementById("bp-medium").textContent = state.pouch.medium;
+      document.getElementById("bp-large").textContent = state.pouch.large;
+      document.getElementById("pouch-student-tag").textContent =
+        state.profileName ? `探險家：${state.profileName}` : "尚未設定班級座號姓名";
+
+      // Render 4 red wax seal badges
+      const sealsEl = document.getElementById("pouch-seals");
+      sealsEl.innerHTML = STAGES.map(st => {
+        const cleared = state.pouch.clearedStages.includes(st.id);
+        return `
+          <div class="flex flex-col items-center p-2 rounded-xl border ${cleared ? "bg-white border-wax-600/40" : "bg-parchment-200/50 border-parchment-300 opacity-55"}">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${cleared ? "wax-seal text-amber-200" : "bg-parchment-300 text-ink-700"}">
+              ${cleared ? "尋獲" : `L${st.id}`}
+            </div>
+            <div class="text-[11px] font-bold text-ink-900 mt-1 text-center leading-tight">${st.name}</div>
+          </div>`;
+      }).join("");
+
+      const historyEl = document.getElementById("pouch-history");
+      if (state.pouch.history.length === 0) {
+        historyEl.innerHTML = `
+          <div class="text-center py-7 text-ink-700/70 text-sm font-bold">
+            藏寶袋目前還是空的喔！<br>快去探索四座藏寶據點、開啟寶箱吧 🪙
+          </div>`;
+      } else {
+        historyEl.innerHTML = state.pouch.history.map(item => {
+          const badgeClass = item.tier === "large"
+            ? "bg-purple-100 text-purple-900 border-purple-300"
+            : item.tier === "medium"
+            ? "bg-amber-100 text-amber-900 border-amber-300"
+            : "bg-emerald-100 text-emerald-900 border-emerald-300";
+          return `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-parchment-200 shadow-sm">
+              <div>
+                <div class="text-sm font-black text-ink-900">${escapeHtml(item.stageName)} <span class="text-xs font-medium text-ink-700/70">(${escapeHtml(item.unitLabel)})</span></div>
+                <div class="text-[11px] text-ink-700/60">${escapeHtml(item.time)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-black whitespace-nowrap ${badgeClass}">
+                ${escapeHtml(item.tierLabel)} × ${item.count} 張
+              </span>
+            </div>`;
+        }).join("");
+      }
+
+      document.getElementById("reset-confirm-area").innerHTML = `
+        <button onclick="showResetConfirm()" class="text-xs font-bold text-rose-700 hover:text-rose-900 underline">
+          重置藏寶袋（換下一位同學）
+        </button>`;
+
+      const modal = document.getElementById("pouch-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function showResetConfirm() {
+      document.getElementById("reset-confirm-area").innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-rose-700">確定清空？</span>
+          <button onclick="confirmResetPouch()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">確定</button>
+          <button onclick="openPouchModal()" class="px-2.5 py-1 rounded-lg bg-parchment-200 text-ink-900 text-xs font-bold">取消</button>
+        </div>`;
+    }
+
+    function confirmResetPouch() {
+      playSfx("click");
+      state.pouch = { small: 0, medium: 0, large: 0, clearedStages: [], history: [] };
+      savePouch();
+      openPouchModal();
+      if (state.view === "home") renderHome();
+    }
+
+    function closePouchModal() {
+      const modal = document.getElementById("pouch-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /*************************************************************************
+     * 7. HOME VIEW (TREASURE MAP WITH DASHED SVG ROUTE)
+     *************************************************************************/
+    function goHome() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      state.view = "home";
+      state.run = null;
+      renderHome();
+    }
+
+    function selectUnit(unitId) {
+      playSfx("click");
+      state.selectedUnitId = unitId;
+      renderHome();
+    }
+
+    function renderHome() {
+      const unitObj = getSelectedUnitObj();
+      const vocabCount = getFilteredPool("vocab").length;
+      const dialogueCount = getFilteredPool("dialogue").length;
+      const isSingleUnit = unitObj.unitsIncluded.length === 1;
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `
+        <div class="space-y-6 animate-pop">
+          <!-- Hero Treasure Map Banner -->
+          <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sea-900 via-sea-800 to-sea-950 border-2 border-parchment-400 p-5 sm:p-7 shadow-xl text-parchment-50">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-bold mb-2.5">
+                  <span>🗺️</span> 四大藏寶據點自由點選・過關開啟黃金寶箱
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  啟航吧！<span class="text-amber-300">Super Fun 5</span> 黃金藏寶圖
+                </h2>
+                <p class="text-sm sm:text-base text-parchment-100/85 mt-1.5 max-w-2xl">
+                  先選擇複習範圍，再自由點選地圖上的四座據點。第一、二關須全對過關；第三、四關最多可錯 3 題，達標就能開啟藏寶箱抽獎卡並蓋上紅蠟封章！
+                </p>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-sea-950/70 border border-parchment-400/40 text-center shrink-0">
+                <div class="text-[11px] text-amber-200/80 font-bold">目前範圍題庫</div>
+                <div class="text-sm font-black text-amber-300 mt-0.5">
+                  單字 ${vocabCount} 個 ・ 對話 ${dialogueCount} 題
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Unit Scope Filter -->
+          <section class="map-card rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h3 class="text-sm font-black text-ink-900 flex items-center gap-1.5">
+                <span>🧭</span> 選擇航行複習範圍（目前：${escapeHtml(unitObj.label)}）
+              </h3>
+              <span class="text-xs font-bold text-ink-700/80">
+                ${isSingleUnit ? "單一單元：出題為該單元全部題目" : "綜合範圍：每關隨機出 10 題"}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${CURRICULUM_DATA.units.map(u => {
+                const active = u.id === state.selectedUnitId;
+                return `
+                  <button onclick="selectUnit('${u.id}')"
+                    class="nautical-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${
+                      active
+                        ? "bg-sea-900 text-amber-300 border-amber-400 shadow-md"
+                        : "bg-white hover:bg-parchment-100 text-ink-900 border-parchment-300"
+                    }">
+                    ${escapeHtml(u.label)}
+                  </button>`;
+              }).join("")}
+            </div>
+          </section>
+
+          <!-- Treasure Map Route + 4 Free-Choice Outposts -->
+          <section class="relative">
+            <!-- Decorative Hand-Drawn Dashed SVG Route (Visible on Desktop) -->
+            <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 240 130 Q 500 70 760 130 T 240 390 Q 500 450 760 390"
+                fill="none" stroke="#8c5a2b" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round" opacity="0.35" />
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              ${STAGES.map(st => {
+                const cleared = state.pouch.clearedStages.includes(st.id);
+                const badgeStyle = st.rewardColor === "purple"
+                  ? "bg-purple-100 text-purple-900 border-purple-300"
+                  : st.rewardColor === "amber"
+                  ? "bg-amber-100 text-amber-900 border-amber-300"
+                  : "bg-emerald-100 text-emerald-900 border-emerald-300";
+
+                const qCount = st.type === "dialogue"
+                  ? (isSingleUnit ? dialogueCount : Math.min(10, dialogueCount))
+                  : (isSingleUnit ? vocabCount : Math.min(10, vocabCount));
+
+                return `
+                  <div class="map-card relative rounded-3xl p-5 flex flex-col justify-between hover:-translate-y-1 transition duration-200">
+                    ${cleared ? `
+                      <div class="wax-seal absolute -top-3 -right-2 w-14 h-14 rounded-full flex flex-col items-center justify-center text-amber-100 rotate-12 z-20" title="已通關">
+                        <span class="text-[10px] font-black leading-none">紅蠟封</span>
+                        <span class="text-xs font-black leading-tight">已尋獲</span>
+                      </div>` : ""}
+
+                    <div>
+                      <div class="flex items-start justify-between gap-3 pr-6">
+                        <div class="flex items-center gap-3">
+                          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sea-800 to-sea-950 border-2 border-amber-400/70 flex items-center justify-center text-3xl shadow-md shrink-0">
+                            ${st.icon}
+                          </div>
+                          <div>
+                            <div class="text-xs font-black tracking-wider text-sea-800 uppercase">據點 ${st.id} ・ ${st.name}</div>
+                            <h3 class="text-xl font-black text-ink-900 leading-snug">${st.subtitle}</h3>
+                          </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-sea-900 text-amber-300 text-xs font-black shrink-0">
+                          共 ${qCount} 題
+                        </span>
+                      </div>
+                      <p class="text-sm text-ink-800/85 mt-3 font-medium">
+                        ${st.desc}
+                      </p>
+                      <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-parchment-200 text-ink-900 text-xs font-bold">
+                          🎯 ${st.passLabel}
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-black ${badgeStyle}">
+                          🪙 ${st.rewardLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button onclick="startStage(${st.id})"
+                      class="nautical-btn mt-5 w-full py-3 rounded-2xl bg-gradient-to-r from-sea-800 to-sea-900 hover:from-sea-700 hover:to-sea-800 text-amber-300 font-black text-base shadow-md flex items-center justify-center gap-2 border border-amber-400/40">
+                      <span>${cleared ? `再次探索據點 ${st.id}` : `啟航挑戰第 ${st.id} 關`}</span>
+                      <span>➔</span>
+                    </button>
+                  </div>`;
+              }).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. STAGE ENGINE
+     *************************************************************************/
+    function startStage(stageId) {
+      playSfx("click");
+      const stage = STAGES.find(s => s.id === stageId);
+      const unitObj = getSelectedUnitObj();
+      const pool = getFilteredPool(stage.type);
+      const isSingleUnit = unitObj.unitsIncluded.length === 1;
+      const targetCount = isSingleUnit ? pool.length : Math.min(10, pool.length);
+      const questions = shuffle(pool).slice(0, targetCount);
+
+      state.view = "stage";
+      state.run = {
+        stage,
+        unitLabel: unitObj.label,
+        questions,
+        index: 0,
+        correctCount: 0,
+        mistakes: 0,
+        missedItems: [],
+        answered: false,
+        s1Options: [],
+        s2Tiles: [],
+        s2Selected: [],
+        s3Input: "",
+        s3HintUsed: false,
+        s4ShowZh: false,
+        hasDrawn: false,
+        isOpeningChest: false,
+        drawResult: null
+      };
+
+      prepareQuestion();
+    }
+
+    function prepareQuestion() {
+      const run = state.run;
+      if (!run) return;
+      if (run.index >= run.questions.length) {
+        finishStage();
+        return;
+      }
+
+      run.answered = false;
+      const q = run.questions[run.index];
+
+      if (run.stage.id === 1) {
+        // Prioritize same-unit or confusable words as distractors
+        const sameUnit = CURRICULUM_DATA.vocab.filter(v => v.en !== q.en && v.unit === q.unit);
+        const otherUnit = CURRICULUM_DATA.vocab.filter(v => v.en !== q.en && v.unit !== q.unit);
+        const distractors = [...shuffle(sameUnit), ...shuffle(otherUnit)].slice(0, 3);
+        run.s1Options = shuffle([q, ...distractors]);
+      } else if (run.stage.id === 2) {
+        const tiles = q.chunks.map((text, idx) => ({ id: idx, text }));
+        let shuffled = shuffle(tiles);
+        if (shuffled.map(t => t.text).join("") === q.chunks.join("") && tiles.length > 1) {
+          shuffled = [...shuffled.slice(1), shuffled[0]];
+        }
+        run.s2Tiles = shuffled;
+        run.s2Selected = [];
+      } else if (run.stage.id === 3) {
+        run.s3Input = "";
+        run.s3HintUsed = false;
+      } else if (run.stage.id === 4) {
+        run.s4ShowZh = false;
+      }
+
+      renderStage();
+
+      setTimeout(() => {
+        if (state.view === "stage" && state.run === run) {
+          speakText(run.stage.id === 4 ? q.speakerText : q.en);
+        }
+      }, 240);
+    }
+
+    function renderStageHeader() {
+      const run = state.run;
+      const st = run.stage;
+      const total = run.questions.length;
+      const current = run.index + 1;
+      const pct = Math.round(((current - 1) / total) * 100);
+      const danger = run.mistakes > st.maxMistakes;
+
+      return `
+        <div class="mb-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="goHome()" class="nautical-btn px-3.5 py-1.5 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-200 text-xs sm:text-sm font-bold shadow">
+              ← 返回藏寶圖
+            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-xl bg-parchment-200 border border-parchment-400 text-xs sm:text-sm font-black text-ink-900">
+                ${st.icon} 第 ${st.id} 關：${st.name}
+              </span>
+              <span class="px-3 py-1 rounded-xl text-xs sm:text-sm font-black border ${
+                danger
+                  ? "bg-rose-100 border-rose-400 text-rose-800"
+                  : "bg-emerald-100 border-emerald-400 text-emerald-900"
+              }">
+                錯誤：${run.mistakes} / 允許 ${st.maxMistakes} 題
+              </span>
+            </div>
+          </div>
+
+          <div class="w-full bg-parchment-200 rounded-full h-3.5 p-0.5 border border-parchment-400">
+            <div class="bg-gradient-to-r from-sea-700 to-amber-500 h-full rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+          </div>
+          <div class="flex justify-between text-xs font-bold text-ink-800 px-1">
+            <span>範圍：${escapeHtml(run.unitLabel)}</span>
+            <span>探險進度：第 ${current} / ${total} 題</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const run = state.run;
+      const main = document.getElementById("app-main");
+      let bodyHtml = "";
+      if (run.stage.id === 1) bodyHtml = renderStage1Body();
+      else if (run.stage.id === 2) bodyHtml = renderStage2Body();
+      else if (run.stage.id === 3) bodyHtml = renderStage3Body();
+      else if (run.stage.id === 4) bodyHtml = renderStage4Body();
+
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto animate-pop">
+          ${renderStageHeader()}
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * STAGE 1: 回音海灣 — 聽力打擊正確英單
+     *************************************************************************/
+    function renderStage1Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+
+      return `
+        <div class="map-card rounded-3xl p-5 sm:p-7">
+          <div class="text-center mb-6">
+            <p class="text-xs font-black text-sea-800 uppercase tracking-wider mb-2">Echo Bay ・ Listen & Hit</p>
+            <button onclick="speakText('${escapeHtml(q.en).replace(/'/g, "\\'")}')"
+              class="nautical-btn inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-sea-950 font-black text-lg shadow-lg border-2 border-amber-200">
+              <span class="text-2xl">🔊</span>
+              <span>重聽海灣回音</span>
+            </button>
+            <p class="text-xs text-ink-700 mt-2 font-bold">點擊下方正確的羅盤金幣標靶！</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${run.s1Options.map((opt, idx) => `
+              <button onclick="handleStage1Pick(${idx})" id="s1-opt-${idx}"
+                class="nautical-btn p-5 rounded-2xl bg-gradient-to-b from-white to-parchment-100 hover:from-amber-50 hover:to-amber-100 border-2 border-parchment-300 hover:border-amber-500 text-center shadow-sm">
+                <div class="text-2xl font-en font-black text-ink-900 tracking-wide">${escapeHtml(opt.en)}</div>
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="stage-feedback" class="mt-5"></div>
+        </div>
+      `;
+    }
+
+    function handleStage1Pick(idx) {
+      const run = state.run;
+      if (run.answered) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const picked = run.s1Options[idx];
+      const isCorrect = picked.en === q.en;
+
+      const btn = document.getElementById(`s1-opt-${idx}`);
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        btn.className = "p-5 rounded-2xl bg-emerald-600 border-2 border-emerald-800 text-center text-white shadow-md animate-hit";
+        btn.innerHTML = `<div class="text-2xl font-en font-black">${escapeHtml(picked.en)}</div><div class="text-sm font-bold mt-1">🎯 命中金幣！${escapeHtml(picked.zh)}</div>`;
+        fb.innerHTML = `
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950">
+            <div class="font-black">✅ 太準了！答對囉！</div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.en, zh: q.zh });
+        playSfx("wrong");
+        btn.className = "p-5 rounded-2xl bg-rose-600 border-2 border-rose-800 text-center text-white shadow-md animate-shake";
+
+        const rightIdx = run.s1Options.findIndex(o => o.en === q.en);
+        const rightBtn = document.getElementById(`s1-opt-${rightIdx}`);
+        if (rightBtn) {
+          rightBtn.className = "p-5 rounded-2xl bg-emerald-600 border-2 border-emerald-800 text-center text-white shadow-md";
+          rightBtn.innerHTML = `<div class="text-2xl font-en font-black">${escapeHtml(q.en)}</div><div class="text-sm font-bold mt-1">正確答案：${escapeHtml(q.zh)}</div>`;
+        }
+
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-950">
+            <div class="font-bold text-sm sm:text-base">❌ 打偏囉！正確是 <span class="font-en font-black underline">${escapeHtml(q.en)}</span>（${escapeHtml(q.zh)}）</div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    /*************************************************************************
+     * STAGE 2: 密碼燈塔 — 英文單字重組 (含片語自動分段顯示)
+     *************************************************************************/
+    function renderStage2Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+      const wordParts = q.en.split(" ");
+      const phraseHint = wordParts.length > 1
+        ? `（共 ${wordParts.length} 個字組成，空格已自動處理）`
+        : "";
+
+      return `
+        <div class="map-card rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 pb-4 border-b border-parchment-300">
+            <div>
+              <div class="text-xs font-black text-sea-800 uppercase">Cipher Lighthouse ・ Unscramble</div>
+              <div class="text-2xl sm:text-3xl font-black text-ink-900 mt-0.5">${escapeHtml(q.zh)}</div>
+              ${phraseHint ? `<div class="text-xs font-bold text-sea-700 mt-0.5">${phraseHint}</div>` : ""}
+            </div>
+            <button onclick="speakText('${escapeHtml(q.en).replace(/'/g, "\\'")}')"
+              class="nautical-btn flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-sea-950 font-black text-sm shadow">
+              <span>🔊</span> 聽發音
+            </button>
+          </div>
+
+          <!-- Cipher Answer Slots -->
+          <div class="mb-5">
+            <div class="text-xs font-bold text-ink-700 mb-2">燈塔密碼槽（點擊已放入的方塊可退回）：</div>
+            <div class="min-h-[76px] p-3 rounded-2xl bg-sea-900/5 border-2 border-dashed border-sea-800/35 flex flex-wrap items-center justify-center gap-2">
+              ${run.s2Selected.length === 0
+                ? `<span class="text-sm font-bold text-ink-700/50">請依序點擊下方字母／音節方塊...</span>`
+                : run.s2Selected.map((tile, idx) => `
+                  <button onclick="removeStage2Tile(${idx})" ${run.answered ? "disabled" : ""}
+                    class="nautical-btn px-4 py-2.5 rounded-xl bg-amber-400 text-sea-950 font-en font-black text-xl shadow border-b-4 border-amber-600">
+                    ${escapeHtml(tile.text)}
+                  </button>
+                `).join("")
+              }
+            </div>
+          </div>
+
+          <!-- Shuffled Chunks / Letters -->
+          <div class="mb-6">
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              ${run.s2Tiles.map(tile => {
+                const used = run.s2Selected.some(s => s.id === tile.id);
+                return `
+                  <button onclick="pickStage2Tile(${tile.id})" ${used || run.answered ? "disabled" : ""}
+                    class="nautical-btn px-4 py-3 rounded-xl font-en font-black text-xl border-b-4 transition ${
+                      used
+                        ? "bg-parchment-200 text-parchment-300 border-parchment-300 cursor-not-allowed opacity-40"
+                        : "bg-white hover:bg-amber-50 text-ink-900 border-parchment-300 hover:border-sea-700 shadow"
+                    }">
+                    ${escapeHtml(tile.text)}
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div id="s2-actions" class="${run.answered ? "hidden" : "flex"} items-center justify-center gap-3">
+            <button onclick="clearStage2()" class="nautical-btn px-5 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-bold text-sm">
+              ↺ 清除重排
+            </button>
+            <button onclick="submitStage2()" ${run.s2Selected.length === 0 ? "disabled" : ""}
+              class="nautical-btn px-7 py-2.5 rounded-xl bg-sea-900 hover:bg-sea-800 disabled:opacity-40 text-amber-300 font-black text-base shadow">
+              ✓ 解開密碼
+            </button>
+          </div>
+
+          <div id="stage-feedback" class="mt-4"></div>
+        </div>
+      `;
+    }
+
+    function pickStage2Tile(tileId) {
+      const run = state.run;
+      if (run.answered) return;
+      const tile = run.s2Tiles.find(t => t.id === tileId);
+      if (!tile || run.s2Selected.some(s => s.id === tileId)) return;
+      playSfx("click");
+      run.s2Selected.push(tile);
+      renderStage();
+    }
+
+    function removeStage2Tile(selIdx) {
+      const run = state.run;
+      if (run.answered) return;
+      playSfx("click");
+      run.s2Selected.splice(selIdx, 1);
+      renderStage();
+    }
+
+    function clearStage2() {
+      const run = state.run;
+      if (run.answered) return;
+      playSfx("click");
+      run.s2Selected = [];
+      renderStage();
+    }
+
+    function submitStage2() {
+      const run = state.run;
+      if (run.answered || run.s2Selected.length === 0) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const userStr = run.s2Selected.map(t => t.text).join("");
+      const isCorrect = normalizeText(userStr) === normalizeText(q.en);
+
+      document.getElementById("s2-actions").classList.add("hidden");
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        speakText(q.en);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950 animate-hit">
+            <div class="font-black">✅ 燈塔密碼解開！<span class="font-en ml-1">${escapeHtml(q.en)}</span></div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.en, zh: q.zh });
+        playSfx("wrong");
+        speakText(q.en);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-950 animate-shake">
+            <div class="font-bold text-sm sm:text-base">❌ 密碼有誤！正確拼法是：<span class="font-en font-black text-lg underline ml-1">${escapeHtml(q.en)}</span></div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    /*************************************************************************
+     * STAGE 3: 羅盤密室 — 直接拼出英文單字 (防爆雷內建鍵盤 + 羅盤提示)
+     *************************************************************************/
+    function renderStage3Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+      const targetChars = q.en.split("");
+      const typedNoSpace = run.s3Input.replace(/\s+/g, "");
+
+      let charCursor = 0;
+      const slotsHtml = targetChars.map(ch => {
+        if (ch === " ") {
+          return `<span class="w-4 sm:w-6 inline-block"></span>`;
+        }
+        const typedChar = typedNoSpace[charCursor] || "";
+        const isCurrent = charCursor === typedNoSpace.length && !run.answered;
+        charCursor++;
+        return `
+          <span class="inline-flex items-center justify-center w-8 h-11 sm:w-10 sm:h-12 rounded-xl font-en font-black text-xl sm:text-2xl border-2 transition ${
+            typedChar
+              ? "bg-white border-sea-800 text-ink-900 shadow-sm"
+              : isCurrent
+              ? "bg-amber-50 border-amber-500 text-ink-900 ring-2 ring-amber-300"
+              : "bg-parchment-200/70 border-parchment-300 text-transparent"
+          }">
+            ${escapeHtml(typedChar || "_")}
+          </span>`;
+      }).join("");
+
+      const rows = [
+        ["Q","W","E","R","T","Y","U","I","O","P"],
+        ["A","S","D","F","G","H","J","K","L"],
+        ["Z","X","C","V","B","N","M"]
+      ];
+
+      return `
+        <div class="map-card rounded-3xl p-4 sm:p-7">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-5 pb-4 border-b border-parchment-300">
+            <div>
+              <div class="text-xs font-black text-sea-800 uppercase">Compass Chamber ・ Spell It</div>
+              <div class="text-2xl sm:text-3xl font-black text-ink-900 mt-0.5">${escapeHtml(q.zh)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="useStage3Hint()" ${run.s3HintUsed || run.answered ? "disabled" : ""}
+                class="nautical-btn px-3.5 py-2 rounded-xl bg-parchment-200 hover:bg-amber-200 disabled:opacity-40 text-ink-900 font-bold text-xs sm:text-sm">
+                💡 羅盤提示 (${run.s3HintUsed ? 0 : 1})
+              </button>
+              <button onclick="speakText('${escapeHtml(q.en).replace(/'/g, "\\'")}')"
+                class="nautical-btn flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-sea-950 font-black text-sm shadow">
+                <span>🔊</span> 聽發音
+              </button>
+            </div>
+          </div>
+
+          <!-- Grouped Letter Slots -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-h-[64px] mb-6 px-2">
+            ${slotsHtml}
+          </div>
+
+          <!-- Built-in QWERTY Anti-Spoiler Keyboard -->
+          <div class="${run.answered ? "opacity-50 pointer-events-none" : ""} space-y-2 select-none">
+            ${rows.map((row, rIdx) => `
+              <div class="flex justify-center gap-1 sm:gap-1.5">
+                ${row.map(key => `
+                  <button onclick="stage3Type('${key.toLowerCase()}')"
+                    class="nautical-btn flex-1 max-w-[44px] h-11 sm:h-12 rounded-xl bg-white hover:bg-amber-50 active:bg-amber-200 border border-parchment-300 border-b-4 text-ink-900 font-en font-black text-base sm:text-lg shadow-sm">
+                    ${key}
+                  </button>
+                `).join("")}
+                ${rIdx === 2 ? `
+                  <button onclick="stage3Backspace()"
+                    class="nautical-btn px-3 sm:px-4 h-11 sm:h-12 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 border-b-4 text-rose-900 font-black text-sm sm:text-base">
+                    ⌫
+                  </button>` : ""}
+              </div>
+            `).join("")}
+
+            <div class="flex justify-center gap-2 pt-2">
+              <button onclick="stage3Clear()" class="nautical-btn px-4 py-2.5 rounded-xl bg-parchment-200 hover:bg-parchment-300 text-ink-900 font-bold text-sm">
+                清空
+              </button>
+              <button onclick="submitStage3()" ${typedNoSpace.length === 0 ? "disabled" : ""}
+                class="nautical-btn px-8 py-2.5 rounded-xl bg-sea-900 hover:bg-sea-800 disabled:opacity-40 text-amber-300 font-black text-base shadow">
+                ✓ 送出拼字
+              </button>
+            </div>
+            <p class="text-center text-[11px] text-ink-700/70 font-bold pt-1">
+              電腦版可直接用實體鍵盤輸入＋Enter 送出（大小寫皆可，片語空格會自動處理）
+            </p>
+          </div>
+
+          <div id="stage-feedback" class="mt-4"></div>
+        </div>
+      `;
+    }
+
+    function stage3Type(letter) {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered) return;
+      const q = run.questions[run.index];
+      const maxLen = q.en.replace(/\s+/g, "").length;
+      if (run.s3Input.length >= maxLen) return;
+      playSfx("click");
+      run.s3Input += letter;
+      renderStage();
+    }
+
+    function stage3Backspace() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3Input.length === 0) return;
+      playSfx("click");
+      run.s3Input = run.s3Input.slice(0, -1);
+      renderStage();
+    }
+
+    function stage3Clear() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered) return;
+      playSfx("click");
+      run.s3Input = "";
+      renderStage();
+    }
+
+    function useStage3Hint() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3HintUsed) return;
+      const q = run.questions[run.index];
+      const cleanTarget = q.en.replace(/\s+/g, "");
+      let prefix = "";
+      for (let i = 0; i < run.s3Input.length; i++) {
+        if (run.s3Input[i].toLowerCase() === cleanTarget[i].toLowerCase()) {
+          prefix += cleanTarget[i];
+        } else {
+          break;
+        }
+      }
+      if (prefix.length < cleanTarget.length) {
+        playSfx("click");
+        run.s3Input = prefix + cleanTarget[prefix.length];
+        run.s3HintUsed = true;
+        renderStage();
+      }
+    }
+
+    function submitStage3() {
+      const run = state.run;
+      if (!run || run.stage.id !== 3 || run.answered || run.s3Input.length === 0) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const isCorrect = normalizeText(run.s3Input) === normalizeText(q.en);
+
+      renderStage();
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        speakText(q.en);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950 animate-hit">
+            <div class="font-black">✅ 密室開啟！拼字完全正確：<span class="font-en ml-1">${escapeHtml(q.en)}</span></div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm">下一題 ➔</button>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: q.en, zh: q.zh });
+        playSfx("wrong");
+        speakText(q.en);
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-950 animate-shake">
+            <div class="font-bold text-sm sm:text-base">❌ 差一點點！正確拼法是：<span class="font-en font-black text-lg underline ml-1">${escapeHtml(q.en)}</span></div>
+            <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-black text-sm">下一題 ➔</button>
+          </div>`;
+      }
+    }
+
+    // Physical Keyboard Support for Stage 3
+    window.addEventListener("keydown", (e) => {
+      if (state.view !== "stage" || !state.run || state.run.stage.id !== 3) return;
+      if (!document.getElementById("profile-modal").classList.contains("hidden")) return;
+
+      if (state.run.answered) {
+        if (e.key === "Enter") { e.preventDefault(); nextQuestion(); }
+        return;
+      }
+      if (/^[a-zA-Z]$/.test(e.key)) {
+        e.preventDefault();
+        stage3Type(e.key.toLowerCase());
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        stage3Backspace();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        submitStage3();
+      }
+    });
+
+    /*************************************************************************
+     * STAGE 4: 黃金寶藏島 — 對話選擇練習
+     *************************************************************************/
+    function renderStage4Body() {
+      const run = state.run;
+      const q = run.questions[run.index];
+
+      return `
+        <div class="map-card rounded-3xl p-5 sm:p-7">
+          <!-- Explorer Chat Bubble -->
+          <div class="flex items-start gap-3 sm:gap-4 mb-6">
+            <div class="w-14 h-14 rounded-2xl bg-sea-900 border-2 border-amber-400 flex items-center justify-center text-3xl shadow-md shrink-0">
+              🦜
+            </div>
+            <div class="flex-1 bg-white rounded-2xl rounded-tl-none p-4 border-2 border-parchment-300 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-black text-sea-800">寶藏島領航員提問：</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleStage4Zh()" class="px-2.5 py-1 rounded-lg bg-parchment-100 hover:bg-parchment-200 text-ink-800 text-xs font-bold">
+                    💡 ${run.s4ShowZh ? "隱藏中文" : "顯示中文小提示"}
+                  </button>
+                  <button onclick="speakText('${escapeHtml(q.speakerText).replace(/'/g, "\\'")}')"
+                    class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-sea-950 text-xs font-black">
+                    🔊 重聽
+                  </button>
+                </div>
+              </div>
+              <div class="text-xl sm:text-2xl font-en font-black text-ink-900 leading-snug">
+                "${escapeHtml(q.speakerText)}"
+              </div>
+              ${run.s4ShowZh ? `<div class="text-sm font-bold text-sea-700 mt-1.5">中文提示：${escapeHtml(q.speakerZh)}</div>` : ""}
+            </div>
+          </div>
+
+          <!-- 4 Options with Speaker Buttons -->
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => `
+              <div class="flex items-stretch gap-2">
+                <button onclick="speakText('${escapeHtml(opt).replace(/'/g, "\\'")}')" title="試聽選項發音"
+                  class="nautical-btn px-3 rounded-2xl bg-parchment-200 hover:bg-amber-200 text-ink-900 font-bold text-base shrink-0">
+                  🔊
+                </button>
+                <button onclick="handleStage4Pick(${idx})" id="s4-opt-${idx}"
+                  class="nautical-btn flex-1 text-left px-4 py-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-parchment-300 hover:border-sea-700 font-en font-bold text-base sm:text-lg text-ink-900 shadow-sm">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sea-900 text-amber-300 text-xs font-black mr-2">${String.fromCharCode(65 + idx)}</span>
+                  ${escapeHtml(opt)}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div id="stage-feedback" class="mt-5"></div>
+        </div>
+      `;
+    }
+
+    function toggleStage4Zh() {
+      playSfx("click");
+      state.run.s4ShowZh = !state.run.s4ShowZh;
+      renderStage();
+    }
+
+    function handleStage4Pick(idx) {
+      const run = state.run;
+      if (run.answered) return;
+      run.answered = true;
+
+      const q = run.questions[run.index];
+      const isCorrect = idx === q.answerIndex;
+      const pickedBtn = document.getElementById(`s4-opt-${idx}`);
+      const rightBtn = document.getElementById(`s4-opt-${q.answerIndex}`);
+      const fb = document.getElementById("stage-feedback");
+
+      if (isCorrect) {
+        run.correctCount++;
+        playSfx("correct");
+        pickedBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-emerald-600 border-2 border-emerald-800 font-en font-black text-base sm:text-lg text-white shadow-md animate-hit";
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-100 border-2 border-emerald-400 text-emerald-950 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-base">✅ 回答正確！順利通過考驗！</div>
+              <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm">下一題 ➔</button>
+            </div>
+            <div class="text-sm font-bold text-emerald-900/90">📜 航海文法小筆記：${escapeHtml(q.explanation)}</div>
+          </div>`;
+      } else {
+        run.mistakes++;
+        run.missedItems.push({ en: `${q.speakerText} → ${q.options[q.answerIndex]}`, zh: q.explanation });
+        playSfx("wrong");
+        pickedBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-rose-600 border-2 border-rose-800 font-en font-bold text-base sm:text-lg text-white shadow-md animate-shake";
+        rightBtn.className = "flex-1 text-left px-4 py-3.5 rounded-2xl bg-emerald-600 border-2 border-emerald-800 font-en font-black text-base sm:text-lg text-white shadow-md";
+        fb.innerHTML = `
+          <div class="p-4 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-950 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-black text-base">❌ 踩到暗礁囉！看看正確回答：</div>
+              <button onclick="nextQuestion()" class="nautical-btn px-5 py-2 rounded-xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-black text-sm">下一題 ➔</button>
+            </div>
+            <div class="text-sm font-bold text-rose-900">📜 航海文法小筆記：${escapeHtml(q.explanation)}</div>
+          </div>`;
+      }
+    }
+
+    function nextQuestion() {
+      playSfx("click");
+      state.run.index++;
+      prepareQuestion();
+    }
+
+    /*************************************************************************
+     * 9. RESULT SCREEN, MISTAKE REPAIR LIST & TREASURE CHEST DRAW
+     *************************************************************************/
+    function finishStage() {
+      state.view = "result";
+      const run = state.run;
+      const passed = run.mistakes <= run.stage.maxMistakes;
+      if (passed) {
+        // Stamp red wax seal for this stage
+        if (!state.pouch.clearedStages.includes(run.stage.id)) {
+          state.pouch.clearedStages.push(run.stage.id);
+          savePouch();
+        }
+        playSfx("chest");
+        spawnGoldConfetti();
+      }
+      renderResult();
+    }
+
+    function renderResult() {
+      const run = state.run;
+      const st = run.stage;
+      const total = run.questions.length;
+      const passed = run.mistakes <= st.maxMistakes;
+
+      const main = document.getElementById("app-main");
+      main.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+          <!-- Main Result Card -->
+          <div class="map-card relative rounded-3xl p-6 sm:p-8 text-center">
+            ${passed ? `
+              <div class="wax-seal absolute top-4 right-4 w-16 h-16 rounded-full flex flex-col items-center justify-center text-amber-100 rotate-12">
+                <span class="text-[10px] font-black leading-none">紅蠟封</span>
+                <span class="text-xs font-black leading-tight">已尋獲</span>
+              </div>` : ""}
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sea-900 text-amber-300 text-xs font-black mb-3">
+              <span>${st.icon} 第 ${st.id} 關：${st.name}</span>
+              <span>・</span>
+              <span>${escapeHtml(run.unitLabel)}</span>
+            </div>
+
+            ${state.profileName ? `<div class="text-sm font-black text-sea-800 mb-1">探險家：${escapeHtml(state.profileName)}</div>` : ""}
+
+            <div class="text-5xl sm:text-6xl my-2">${passed ? "🏆" : "🧭"}</div>
+            <h2 class="text-2xl sm:text-3xl font-black ${passed ? "text-emerald-800" : "text-rose-800"}">
+              ${passed ? "尋寶成功！達標過關！" : "差一點就找到寶藏囉！"}
+            </h2>
+            <p class="text-sm sm:text-base text-ink-800/80 font-bold mt-1">
+              ${passed
+                ? `恭喜達成「${st.passLabel}」，已蓋上紅蠟封章！快點擊下方藏寶箱抽取獎勵卡！`
+                : `本關過關門檻為「${st.passLabel}」，先看看下方錯題修補單，再挑戰一次一定行！`
+              }
+            </p>
+
+            <!-- Score Stats -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+              <div class="p-3 rounded-2xl bg-white border border-parchment-300">
+                <div class="text-xs font-bold text-ink-700/70">答對題數</div>
+                <div class="text-2xl font-black text-emerald-700">${run.correctCount} / ${total}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-parchment-300">
+                <div class="text-xs font-bold text-ink-700/70">錯誤題數</div>
+                <div class="text-2xl font-black ${passed ? "text-emerald-700" : "text-rose-600"}">${run.mistakes} 題</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-parchment-300">
+                <div class="text-xs font-bold text-ink-700/70">探險結果</div>
+                <div class="text-lg font-black ${passed ? "text-amber-600" : "text-rose-600"} mt-0.5">${passed ? "PASS 過關" : "再接再厲"}</div>
+              </div>
+            </div>
+
+            <!-- Interactive Treasure Chest Draw Area -->
+            ${passed ? renderTreasureChestSection() : ""}
+
+            <!-- Bottom Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-6 pt-5 border-t border-parchment-300">
+              <button onclick="startStage(${st.id})" class="nautical-btn px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base shadow">
+                🔄 再挑戰一次
+              </button>
+              <button onclick="goHome()" class="nautical-btn px-6 py-3 rounded-2xl bg-sea-900 hover:bg-sea-800 text-amber-300 font-black text-sm sm:text-base shadow">
+                🗺️ 返回藏寶地圖
+              </button>
+            </div>
+          </div>
+
+          <!-- Mistake Repair List -->
+          ${run.missedItems.length > 0 ? `
+            <div class="map-card rounded-3xl p-5 sm:p-6">
+              <h3 class="text-lg font-black text-ink-900 mb-3 flex items-center gap-2">
+                <span>🗺️</span> 錯題修補單（共 ${run.missedItems.length} 題）
+              </h3>
+              <div class="space-y-2.5">
+                ${run.missedItems.map(item => `
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-parchment-300">
+                    <div>
+                      <div class="font-en font-black text-base sm:text-lg text-ink-900">${escapeHtml(item.en)}</div>
+                      <div class="text-xs sm:text-sm font-bold text-ink-700/85">${escapeHtml(item.zh)}</div>
+                    </div>
+                    <button onclick="speakText('${escapeHtml(item.en.split("→")[0].trim()).replace(/'/g, "\\'")}')"
+                      class="nautical-btn px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-sea-950 font-black text-xs shrink-0">
+                      🔊 重聽
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderTreasureChestSection() {
+      const run = state.run;
+      if (!run.hasDrawn) {
+        return `
+          <div class="mt-4 p-6 rounded-3xl bg-gradient-to-b from-sea-900 to-sea-950 border-2 border-amber-400/80 text-white shadow-xl">
+            <div class="text-sm font-black text-amber-300 mb-1">✨ 黃金藏寶箱已解鎖！</div>
+            <div class="text-xs text-parchment-200/80 mb-5">本關寶箱獎勵：${run.stage.rewardLabel}</div>
+
+            <div class="flex flex-col items-center">
+              <div class="text-7xl mb-4 ${run.isOpeningChest ? "animate-chest" : ""}">🧰</div>
+              <button onclick="triggerOpenChest()" ${run.isOpeningChest ? "disabled" : ""}
+                class="nautical-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-sea-950 font-black text-base sm:text-lg shadow-lg border-2 border-amber-100">
+                ${run.isOpeningChest ? "正在開啟寶箱..." : "🪙 開啟藏寶箱抽取獎勵卡"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const res = run.drawResult;
+      const foilClass = res.tier === "large" ? "foil-large" : res.tier === "medium" ? "foil-medium" : "foil-small";
+      const icon = res.tier === "large" ? "👑" : res.tier === "medium" ? "🧭" : "🪙";
+
+      return `
+        <div class="mt-4 p-6 rounded-3xl bg-gradient-to-b from-sea-900 to-sea-950 border-2 border-amber-400/80 text-white shadow-xl">
+          <div class="text-xs font-bold text-amber-200 mb-3">🎉 恭喜獲得獎勵！已自動存入右上角「💰 藏寶袋紀錄」</div>
+          <div class="max-w-xs mx-auto rounded-3xl p-6 ${foilClass} border-2 border-white/70 text-white animate-pop">
+            <div class="text-5xl mb-2">${icon}</div>
+            <div class="text-xs font-black tracking-widest uppercase opacity-90">Golden Treasure Card</div>
+            <div class="text-2xl sm:text-3xl font-black mt-1">${escapeHtml(res.tierLabel)}</div>
+            <div class="inline-block mt-3 px-5 py-1.5 rounded-full bg-black/30 backdrop-blur-sm text-2xl font-black text-amber-200">
+              獲得 ${res.count} 張！
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function triggerOpenChest() {
+      const run = state.run;
+      if (!run || run.hasDrawn || run.isOpeningChest) return;
+      playSfx("click");
+      run.isOpeningChest = true;
+      renderResult();
+
+      setTimeout(() => {
+        if (state.run !== run) return;
+        run.isOpeningChest = false;
+        run.hasDrawn = true;
+
+        let tier = "small";
+        let tierLabel = "小獎卡";
+        let count = 1;
+
+        if (run.stage.id === 1) {
+          // Stage 1: 小獎卡 1~6 張
+          tier = "small";
+          tierLabel = "小獎卡";
+          count = Math.floor(Math.random() * 6) + 1;
+        } else if (run.stage.id === 2) {
+          // Stage 2: 小獎卡 1~10 張
+          tier = "small";
+          tierLabel = "小獎卡";
+          count = Math.floor(Math.random() * 10) + 1;
+        } else if (run.stage.id === 3) {
+          // Stage 3: 中獎卡 1~8 張
+          tier = "medium";
+          tierLabel = "中獎卡";
+          count = Math.floor(Math.random() * 8) + 1;
+        } else if (run.stage.id === 4) {
+          // Stage 4: 70% 中獎卡 (1~8 張) / 30% 大獎卡 (1~2 張)
+          if (Math.random() < 0.30) {
+            tier = "large";
+            tierLabel = "大獎卡";
+            count = Math.floor(Math.random() * 2) + 1;
+          } else {
+            tier = "medium";
+            tierLabel = "中獎卡";
+            count = Math.floor(Math.random() * 8) + 1;
+          }
+        }
+
+        run.drawResult = { tier, tierLabel, count };
+
+        state.pouch[tier] += count;
+        const now = new Date();
+        const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        state.pouch.history.unshift({
+          stageName: `第 ${run.stage.id} 關：${run.stage.name}`,
+          unitLabel: run.unitLabel,
+          tier,
+          tierLabel,
+          count,
+          time: timeStr
+        });
+        savePouch();
+
+        playSfx("chest");
+        spawnGoldConfetti();
+        renderResult();
+      }, 650);
+    }
+
+    /*************************************************************************
+     * 10. INITIALIZATION
+     *************************************************************************/
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeaderUI();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
